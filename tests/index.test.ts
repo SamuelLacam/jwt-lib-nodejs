@@ -1,3 +1,4 @@
+import { expect, it } from "vitest";
 import jwt from "../src/index";
 
 const nominalCase = {
@@ -35,7 +36,7 @@ const errorCaseExp = {
 /* Nominal Case */
 
 // encode
-test("encode to jwt", () => {
+it("encode to jwt", () => {
   const encode = jwt.encode(nominalCase.infos, nominalCase.secret);
   const expectedEncoding = nominalCase.jwt;
 
@@ -43,7 +44,7 @@ test("encode to jwt", () => {
 });
 
 // verify and decode
-test("verify and decode to object", () => {
+it("verify and decode to object", () => {
   const decode = jwt.verify(nominalCase.jwt, nominalCase.secret);
   const expectedObject = nominalCase.infos;
 
@@ -54,14 +55,14 @@ test("verify and decode to object", () => {
 /* Error Case */
 
 // signature doesn't match
-test("verify a modified token", () => {
+it("verify a modified token", () => {
   expect(() => jwt.verify(errorCaseSignature.modifiedJwt, errorCaseSignature.secret)).toThrow(
     errorCaseSignature.throwMessage,
   );
 });
 
 // token has expired
-test("verify an expired token", () => {
+it("verify an expired token", () => {
   const encode = jwt.encode(errorCaseExp.infos, errorCaseExp.secret);
   expect(() => jwt.verify(encode, errorCaseExp.secret)).toThrow(errorCaseExp.throwMessage);
 });

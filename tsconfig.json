@@ -1,14 +1,8 @@
 {
   "compilerOptions": {
     "types": ["node"],
-    //--------------------------------------------------------------------------
-    // I search a solution to use a same config file to build and test my lib...
-    // -- Test --
-    // "module": "es2022",
-    // -- Build --
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    //--------------------------------------------------------------------------
     "declaration": true,
     "outDir": "./lib",
     "strict": true,
